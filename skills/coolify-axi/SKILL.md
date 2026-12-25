@@ -45,6 +45,7 @@ npx -y coolify-axi app labels <name>
 npx -y coolify-axi app labels <name> --add <label=value> --remove <key>   # or --set-file <path>
 npx -y coolify-axi app domain <name> --service <compose-service> https://example.com
 npx -y coolify-axi service domain <name> --service <sub-service> https://example.com
+npx -y coolify-axi app task list <name>     # scheduled tasks; also create, enable, disable [--all]
 npx -y coolify-axi app restart <name>
 npx -y coolify-axi deploy <name>            # shorthand for `deploy run <name>`
 npx -y coolify-axi deploy <name> --wait     # trigger, poll, then summarize the result
@@ -53,6 +54,7 @@ npx -y coolify-axi deploy history <name>
 npx -y coolify-axi deploy logs <name>       # why the latest deployment failed
 npx -y coolify-axi deploy watch <name>
 npx -y coolify-axi db get <name>
+npx -y coolify-axi db backup list <name>    # schedules and latest runs; also create, run
 npx -y coolify-axi service list
 npx -y coolify-axi service get <name>       # project, environment, server and destination uuids
 npx -y coolify-axi service compose <name>   # compose source, secrets redacted

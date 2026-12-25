@@ -20,8 +20,8 @@ export const TOP_HELP = `${encode({
   usage: `${BIN} [command] [args] [flags]`,
   commands: {
     "(none)": "dashboard — every resource and its health",
-    app: "list, get, create, set, logs, env (set, delete), domain, start, stop, restart",
-    db: "list, get, create",
+    app: "list, get, create, set, logs, env (set, delete), domain, task, start, stop, restart",
+    db: "list, get, create, backup",
     service: "list, get, compose, create, delete, start, stop, restart, env",
     project: "list, get (environments with id, name, uuid)",
     "shared-env": "shared variable keys at team, project, or environment scope",

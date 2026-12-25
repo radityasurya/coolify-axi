@@ -209,6 +209,42 @@ if (PLAIN_TEXT.has(key)) {
   process.exit(0);
 }
 
+// Scheduled tasks and backups. State changes follow the call log, as the real API would answer.
+const calls = async () => {
+  try {
+    const { readFileSync } = await import("node:fs");
+    return readFileSync(process.env.FAKE_COOLIFY_LOG, "utf8");
+  } catch {
+    return "";
+  }
+};
+if (key === `app task list ${RESOURCES[0].uuid}`) {
+  const off = (await calls()).includes("--enabled=false");
+  process.stdout.write(
+    JSON.stringify([
+      { uuid: "task1", name: "import", command: "curl -H 'Authorization: Bearer hunter2hunter2hunter2' https://x.test/cron", frequency: "5 * * * *", enabled: process.env.FAKE_COOLIFY_STUCK ? true : !off },
+      { uuid: "task2", name: "expire", command: "node expire.js", frequency: "0 3 * * *", enabled: false },
+    ]),
+  );
+  process.exit(0);
+}
+if (key === `app task list ${RESOURCES[1].uuid}`) {
+  process.stdout.write("No items found\n");
+  process.exit(0);
+}
+if (key === `database backup list ${DATABASES[0].uuid}`) {
+  process.stdout.write(JSON.stringify([{ uuid: "bak1", enabled: true, frequency: "30 2 * * *", databases_to_backup: "blog", save_s3: false, s3_storage: { secret: "hunter2" } }]));
+  process.exit(0);
+}
+if (key === `database backup executions ${DATABASES[0].uuid} bak1`) {
+  process.stdout.write(JSON.stringify([{ uuid: "run1", filename: "/data/pg-dump-blog-1766672334-abc.dmp", size: 2048, status: "success" }]));
+  process.exit(0);
+}
+if (/^(app task (create|update)|database backup (create|trigger)) /.test(key)) {
+  process.stdout.write("Done.\n");
+  process.exit(0);
+}
+
 if (!(key in TABLE)) {
   process.stderr.write(`Error: unknown command "${key}"\n`);
   process.exit(1);

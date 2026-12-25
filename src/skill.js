@@ -59,6 +59,7 @@ npx -y ${BIN} app labels <name>
 npx -y ${BIN} app labels <name> --add <label=value> --remove <key>   # or --set-file <path>
 npx -y ${BIN} app domain <name> --service <compose-service> https://example.com
 npx -y ${BIN} service domain <name> --service <sub-service> https://example.com
+npx -y ${BIN} app task list <name>     # scheduled tasks; also create, enable, disable [--all]
 npx -y ${BIN} app restart <name>
 npx -y ${BIN} deploy <name>            # shorthand for \`deploy run <name>\`
 npx -y ${BIN} deploy <name> --wait     # trigger, poll, then summarize the result
@@ -67,6 +68,7 @@ npx -y ${BIN} deploy history <name>
 npx -y ${BIN} deploy logs <name>       # why the latest deployment failed
 npx -y ${BIN} deploy watch <name>
 npx -y ${BIN} db get <name>
+npx -y ${BIN} db backup list <name>    # schedules and latest runs; also create, run
 npx -y ${BIN} service list
 npx -y ${BIN} service get <name>       # project, environment, server and destination uuids
 npx -y ${BIN} service compose <name>   # compose source, secrets redacted

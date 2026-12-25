@@ -5,6 +5,8 @@ import { coolify, health, matchOrRaise, maskEnvValue, pick, resolvePlacement, re
 import { collapseRepeats, grepLines, redactLogText } from "../logs.js";
 import { BIN, helpFor, makeDispatcher, parse, positiveInt, required, wantsHelp } from "../args.js";
 
+import { taskCommand } from "./schedule.js";
+
 const TYPE = "application";
 
 // Coolify returns ~40 fields per app, most of them build plumbing. These are
@@ -872,6 +874,7 @@ export const appCommand = makeDispatcher(
     create,
     domain,
     labels,
+    task: taskCommand,
     start: stateChanger("start", "running"),
     stop: stateChanger("stop", "exited"),
     restart: stateChanger("restart", null),
@@ -887,6 +890,7 @@ export const appCommand = makeDispatcher(
       create: "Create an application from a git repository",
       domain: "Show or change the domains an application serves (`--clear` removes them all)",
       labels: "Show or edit container labels (`--add`, `--remove`, `--set-file`)",
+      task: "Scheduled tasks: `task list`, `create`, `enable`, `disable`",
       start: "Start an application (idempotent)",
       stop: "Stop an application (idempotent)",
       restart: "Restart an application",

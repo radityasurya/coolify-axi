@@ -122,6 +122,8 @@ coolify-axi deploy watch digivaley      # poll until it ends (--timeout 300 s by
 coolify-axi db list
 coolify-axi db get blogs-pg             # connection details, secrets redacted
 coolify-axi db get blogs-pg --reveal
+coolify-axi db backup create blogs-pg --frequency "30 2 * * *"   # kept on the server disk; also list, run
+coolify-axi app task list digivaley      # scheduled tasks; also create, enable, disable [--all]
 coolify-axi db create postgres blogs-pg --server localhost --project blog   # password never printed
 coolify-axi db create mariadb wp-db --server localhost --project blog   # also mysql, redis
 

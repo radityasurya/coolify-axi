@@ -2,6 +2,8 @@ import { coolify, health, matchOrRaise, pick, redact, resolvePlacement, summariz
 import { AxiError } from "axi-sdk-js";
 import { BIN, helpFor, makeDispatcher, parse, positiveInt, required, wantsHelp } from "../args.js";
 
+import { backupCommand } from "./schedule.js";
+
 const TYPE_PREFIX = ["postgresql", "mysql", "mariadb", "mongodb", "redis", "keydb", "dragonfly", "clickhouse"];
 
 const HELP = {
@@ -151,13 +153,14 @@ async function create(argv) {
 
 export const dbCommand = makeDispatcher(
   "db",
-  { list, get, create },
+  { list, get, create, backup: backupCommand },
   {
     fallback: "list",
     summary: {
       list: "List databases with engine and health",
       get: "Show one database (secrets redacted)",
       create: "Create a postgres, mariadb, mysql or redis database (password generated, never printed)",
+      backup: "Scheduled backups: `backup list`, `create`, `run`",
     },
   },
 );
