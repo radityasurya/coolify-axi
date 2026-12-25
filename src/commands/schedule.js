@@ -194,9 +194,9 @@ const backupRow = (backup) =>
     "database_backup_retention_amount_locally",
   ]);
 
-/** The CLI drops `created_at`; the file name ends in the start time (`pg-dump-<db>-<epoch>.dmp`). */
+/** The CLI drops `created_at`; the file name holds the start time (`pg-dump-<db>-<epoch>-<id>.dmp`). */
 function runTime(filename) {
-  const epoch = String(filename ?? "").match(/-(\d{10})\.\w+(\.\w+)?$/)?.[1];
+  const epoch = String(filename ?? "").match(/-(\d{10})(?=[-.])/)?.[1];
   return epoch ? new Date(Number(epoch) * 1000).toISOString() : "unknown";
 }
 
